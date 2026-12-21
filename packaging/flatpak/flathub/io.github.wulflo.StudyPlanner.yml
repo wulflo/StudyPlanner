@@ -1,0 +1,69 @@
+# Manifest de Flathub para Study Planner (build desde fuente).
+#
+# No empaqueta el .deb: compila la app dentro del sandbox con Node y Rust del
+# SDK. Las fuentes de npm y Cargo se generan antes del build (ver README.md).
+# El lock de Cargo está en la raíz porque src-tauri es miembro de un workspace.
+id: io.github.wulflo.StudyPlanner
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: study-planner
+
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node22
+  - org.freedesktop.Sdk.Extension.rust-stable
+
+build-options:
+  append-path: /usr/lib/sdk/node22/bin:/usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/study-planner/cargo
+    XDG_CACHE_HOME: /run/build/study-planner/flatpak-node/cache
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # La bóveda SQLite/Markdown vive en una carpeta elegida por el usuario.
+  - --filesystem=home
+  # Comprobación de actualizaciones y recursos remotos.
+  - --share=network
+
+modules:
+  - name: study-planner
+    buildsystem: simple
+    build-options:
+      env:
+        HOME: /run/build/study-planner
+        npm_config_cache: /run/build/study-planner/flatpak-node/npm-cache
+        npm_config_offline: 'true'
+    sources:
+      # En el envío a Flathub: type: git + tag/commit de la release.
+      - type: dir
+        path: ../../..
+        skip:
+          - .git
+          - .flatpak-builder
+          - builddir
+          - dist
+          - node_modules
+          - repo
+          - target
+      - node-sources.json
+      - cargo-sources.json
+      - type: file
+        path: io.github.wulflo.StudyPlanner.metainfo.xml
+      - type: file
+        path: io.github.wulflo.StudyPlanner.desktop
+      - type: file
+        path: ../../../src-tauri/icons/128x128@2x.png
+    build-commands:
+      - npm ci --offline --ignore-scripts
+      - npm run build
+      - cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml
+      - install -Dm755 target/release/study-planner /app/bin/study-planner
+      - install -Dm644 io.github.wulflo.StudyPlanner.desktop /app/share/applications/io.github.wulflo.StudyPlanner.desktop
+      - install -Dm644 io.github.wulflo.StudyPlanner.metainfo.xml /app/share/metainfo/io.github.wulflo.StudyPlanner.metainfo.xml
+      - install -Dm644 128x128@2x.png /app/share/icons/hicolor/256x256/apps/io.github.wulflo.StudyPlanner.png
+      - install -Dm644 LICENSE-MIT /app/share/licenses/io.github.wulflo.StudyPlanner/LICENSE-MIT
+      - install -Dm644 LICENSE-APACHE /app/share/licenses/io.github.wulflo.StudyPlanner/LICENSE-APACHE

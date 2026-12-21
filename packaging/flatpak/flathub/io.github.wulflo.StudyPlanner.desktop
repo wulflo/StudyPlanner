@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Study Planner
+Comment=Academic planner with grades and spaced repetition
+Exec=study-planner %U
+Icon=io.github.wulflo.StudyPlanner
+Terminal=false
+Categories=Education;Office;
+Keywords=study;planner;grades;exams;flashcards;
+StartupNotify=true
