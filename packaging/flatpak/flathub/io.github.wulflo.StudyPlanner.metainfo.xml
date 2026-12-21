@@ -23,6 +23,13 @@
     <name>wulflo</name>
   </developer>
   <content_rating type="oars-1.1"/>
+  <screenshots>
+    <!-- Provisional: sustituir por una captura real de la interfaz antes de enviar. -->
+    <screenshot type="default">
+      <caption>Study Planner</caption>
+      <image type="source">https://raw.githubusercontent.com/wulflo/StudyPlanner/main/public/study-planner.png</image>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.2.5" date="2026-11-23"/>
   </releases>
