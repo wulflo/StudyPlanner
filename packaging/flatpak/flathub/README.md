@@ -26,8 +26,9 @@ artefacto.
 
 1. **Captura real de la interfaz**: el metainfo usa el logo como captura provisional
    (el linter exige una); reemplazarla por una captura de la app.
-2. Commitear `node-sources.json` y `cargo-sources.json`.
-2. Sustituir la fuente `dir` por el tag/commit de la release.
-3. Abrir el PR en `flathub/flathub` contra la rama `new-pr` (título
+2. Commitear `node-sources.json` y `cargo-sources.json` (el workflow los regenera).
+3. `npm run flatpak:submission` genera `packaging/flatpak/submission/` con el tag
+   actual y `x-checker-data`: Flathub abrirá solo el PR de cada versión nueva.
+4. Abrir el PR en `flathub/flathub` contra la rama `new-pr` (título
    `Add io.github.wulflo.StudyPlanner`). La política de IA de Flathub exige que
    el PR, su descripción y las respuestas a los revisores los escriba el autor.

@@ -17,7 +17,8 @@
     "rust:fmt": "cargo fmt --all -- --check",
     "rust:clippy": "cargo clippy -p study-planner-core -p study-planner-store -p study-planner-transfer -p study-planner-updater -p study-planner --all-targets -- -D warnings",
     "rust:test": "cargo test -p study-planner-core -p study-planner-store -p study-planner-transfer -p study-planner-updater && cargo test -p study-planner",
-    "check:all": "npm run check && npm run rust:fmt && npm run rust:clippy && npm run rust:test"
+    "check:all": "npm run check && npm run rust:fmt && npm run rust:clippy && npm run rust:test",
+    "flatpak:submission": "node scripts/flatpak-submission.mjs"
   },
   "dependencies": {
     "@material/material-color-utilities": "^0.4.0",
