@@ -5,7 +5,7 @@
 # El lock de Cargo está en la raíz porque src-tauri es miembro de un workspace.
 id: io.github.wulflo.StudyPlanner
 runtime: org.gnome.Platform
-runtime-version: '51'
+runtime-version: "51"
 sdk: org.gnome.Sdk
 command: study-planner
 
