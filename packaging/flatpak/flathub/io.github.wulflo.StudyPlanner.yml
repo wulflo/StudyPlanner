@@ -36,7 +36,7 @@ modules:
       env:
         HOME: /run/build/study-planner
         npm_config_cache: /run/build/study-planner/flatpak-node/npm-cache
-        npm_config_offline: 'true'
+        npm_config_offline: "true"
     sources:
       # En el envío a Flathub: type: git + tag/commit de la release.
       - type: dir
