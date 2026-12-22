@@ -28,8 +28,14 @@ finish-args:
   - --filesystem=home
   # Comprobación de actualizaciones y recursos remotos.
   - --share=network
+  # Bandeja del sistema (recordatorios): tray-icon de Tauri usa
+  # libayatana-appindicator y publica el icono vía StatusNotifier.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-run/tray-icon:create
 
 modules:
+  # El runtime de GNOME no trae libayatana-appindicator; se compila aquí.
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
   - name: study-planner
     buildsystem: simple
     build-options:

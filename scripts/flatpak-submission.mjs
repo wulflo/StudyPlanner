@@ -13,7 +13,7 @@
  * No abre el PR (política de IA de Flathub): solo prepara los archivos.
  */
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -94,6 +94,9 @@ copyFileSync(
   path.join(ROOT, "src-tauri/icons/128x128@2x.png"),
   path.join(OUT, "128x128@2x.png")
 );
+cpSync(path.join(SOURCE, "shared-modules"), path.join(OUT, "shared-modules"), {
+  recursive: true,
+});
 
 writeFileSync(
   path.join(OUT, "PERMISSIONS.md"),
@@ -106,6 +109,9 @@ writeFileSync(
   built-in updater detects the sandbox and defers to Flathub.
 - \`--share=ipc\`, \`--socket=wayland\`, \`--socket=fallback-x11\`, \`--device=dri\`:
   standard WebKitGTK window and rendering access.
+- \`--talk-name=org.kde.StatusNotifierWatcher\`, \`--filesystem=xdg-run/tray-icon:create\`:
+  the reminder tray icon registers with the desktop's StatusNotifier host and
+  writes its image under XDG_RUNTIME_DIR so the host can display it.
 `
 );
 
