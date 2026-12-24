@@ -66,7 +66,11 @@
   --md-hero-shadow: 0 20px 44px -40px
     color-mix(in srgb, var(--accent) 45%, transparent);
   --md-topbar-shadow: 0 8px 22px -24px rgba(24, 16, 40, 0.25);
-  --md-card-bg: color-mix(in srgb, var(--accent) 3%, #ffffff);
+  --md-card-bg: color-mix(
+    in srgb,
+    var(--accent) 3%,
+    var(--md-sys-color-surface-container-lowest)
+  );
   /* Bordes opacos: no dependen de la transparencia para verse sobre el fondo. */
   --border-strong: var(--md-sys-color-outline);
   --border-default: color-mix(
@@ -182,7 +186,11 @@
   --md-accent-glow-hover: 0 10px 24px -16px rgba(0, 0, 0, 0.6);
   --md-hero-shadow: 0 16px 36px -32px rgba(0, 0, 0, 0.65);
   --md-topbar-shadow: 0 8px 22px -22px rgba(0, 0, 0, 0.55);
-  --md-card-bg: color-mix(in srgb, var(--accent) 4%, #1b1920);
+  --md-card-bg: color-mix(
+    in srgb,
+    var(--accent) 4%,
+    var(--md-sys-color-surface-container)
+  );
   --md-card-border: var(--border-default);
   --chrome-bg: var(--md-sys-color-surface);
   --sidebar-bg: var(--md-sys-color-surface-container-low);
@@ -370,12 +378,12 @@ body {
     ),
     radial-gradient(
       900px 560px at 102% 4%,
-      color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent),
+      color-mix(in srgb, var(--accent) 12%, transparent),
       transparent 58%
     ),
     radial-gradient(
       760px 520px at 70% 108%,
-      color-mix(in srgb, var(--md-sys-color-secondary) 13%, transparent),
+      color-mix(in srgb, var(--accent) 8%, transparent),
       transparent 62%
     ),
     var(--md-sys-color-surface);
@@ -391,7 +399,7 @@ body {
     ),
     radial-gradient(
       760px 480px at 102% 4%,
-      color-mix(in srgb, var(--md-sys-color-tertiary) 6%, transparent),
+      color-mix(in srgb, var(--accent) 5%, transparent),
       transparent 58%
     ),
     var(--md-sys-color-surface);
@@ -593,7 +601,7 @@ code,
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 14px 10px;
+  padding: 16px 12px;
   border-right: 1px solid var(--chrome-border);
   background: var(--sidebar-bg);
   position: sticky;
@@ -618,48 +626,40 @@ code,
 }
 
 .nav-group + .nav-group {
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .nav-group-toggle {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
   width: 100%;
   min-width: 0;
-  padding: 7px 9px;
+  padding: 8px 10px 4px;
   border: 0;
-  border-radius: var(--md-radius-sm);
+  border-radius: var(--md-radius-xs);
   background: transparent;
   color: var(--md-sys-color-on-surface-variant);
-  text-align: left;
-  font-size: 0.7rem;
+  text-align: start;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  transition:
-    background-color var(--md-transition),
-    color var(--md-transition);
+  opacity: 0.85;
+  transition: color var(--md-transition);
 }
 
 .nav-group-toggle:hover {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  background: transparent;
   color: var(--md-sys-color-on-surface);
 }
 
-.nav-group-toggle .nav-icon {
-  width: 16px;
-  height: 16px;
-  opacity: 0.85;
-}
-
-.nav-group-toggle[aria-expanded="true"] {
+/* El grupo que contiene la sección activa se tiñe como etiqueta: el relleno
+   de acento queda reservado al hijo activo (patrón de navegación anidada). */
+.nav-group.has-active > .nav-group-toggle {
   color: var(--md-sys-color-primary);
-}
-
-.nav-group-toggle[aria-expanded="true"] .nav-icon {
   opacity: 1;
 }
 
@@ -673,13 +673,14 @@ code,
 
 .nav-group-chevron {
   flex: 0 0 auto;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  opacity: 0.7;
   transition: transform var(--md-transition);
 }
 
@@ -691,7 +692,7 @@ code,
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-left: 6px;
+  padding-inline-start: 20px;
 }
 
 .nav-group.is-collapsed .nav-group-items {
@@ -706,10 +707,10 @@ code,
   border: 0;
   background: transparent;
   color: var(--md-sys-color-on-surface-variant);
-  text-align: left;
-  padding: 8px 11px;
+  text-align: start;
+  padding: 7px 10px;
   border-radius: var(--md-radius-sm);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition:
     background-color var(--md-motion-duration) var(--md-motion-ease),
@@ -762,12 +763,12 @@ code,
   background:
     radial-gradient(
       620px 320px at 92% -30%,
-      color-mix(in srgb, var(--md-sys-color-tertiary) 30%, transparent),
+      color-mix(in srgb, var(--accent) 26%, transparent),
       transparent 70%
     ),
     radial-gradient(
       520px 300px at 4% 130%,
-      color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent),
+      color-mix(in srgb, var(--accent) 18%, transparent),
       transparent 72%
     ),
     linear-gradient(
@@ -783,9 +784,8 @@ code,
         transparent
       )
     );
-  border: 1px solid
-    color-mix(in srgb, var(--md-sys-color-primary) 38%, var(--border-default));
-  box-shadow: var(--md-hero-shadow);
+  border: 0;
+  box-shadow: none;
 }
 
 [data-theme="dark"] .hero {
@@ -1135,7 +1135,7 @@ code,
   background: linear-gradient(
     135deg,
     var(--md-sys-color-primary),
-    var(--md-sys-color-tertiary)
+    var(--md-sys-color-primary-container)
   );
   box-shadow: 0 0 0 3px
     color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
@@ -1827,6 +1827,7 @@ code,
   .nav-group {
     width: 100%;
     align-items: center;
+    gap: 2px;
   }
 
   .nav-group + .nav-group {
@@ -1834,27 +1835,19 @@ code,
     padding-top: 8px;
   }
 
+  /* Riel: las etiquetas de sección desaparecen y las secciones quedan como
+     lista plana de iconos, separadas por grupo (patrón de apps de escritorio). */
   .nav-group-toggle {
-    width: 48px;
-    height: 44px;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .nav-group-toggle .nav-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .nav-group-label,
-  .nav-group-chevron {
     display: none;
   }
 
-  .nav-group-items {
+  .nav-group .nav-group-items,
+  .nav-group.is-collapsed .nav-group-items {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     align-items: center;
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   .nav-item {
@@ -2214,7 +2207,7 @@ code,
   background: linear-gradient(
     90deg,
     var(--md-sys-color-primary),
-    var(--md-sys-color-tertiary)
+    var(--md-sys-color-primary-container)
   );
   transition: width var(--md-motion-duration) var(--md-motion-ease);
 }
@@ -2336,7 +2329,7 @@ code,
     transparent
   );
   color: var(--md-sys-color-on-surface);
-  text-align: left;
+  text-align: start;
   transition:
     background-color var(--md-motion-duration) var(--md-motion-ease),
     border-color var(--md-motion-duration) var(--md-motion-ease);
@@ -2542,7 +2535,7 @@ code,
   border-radius: var(--md-radius-sm);
   background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
-  text-align: left;
+  text-align: start;
   transition:
     border-color var(--md-transition),
     box-shadow var(--md-transition),
@@ -3773,7 +3766,7 @@ code,
   background: linear-gradient(
     90deg,
     var(--md-sys-color-primary),
-    var(--md-sys-color-tertiary)
+    var(--md-sys-color-primary-container)
   );
 }
 
@@ -3784,4 +3777,641 @@ code,
   .study-cards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ============================================================
+   Protocolo PNB: controles sin borde ni sombra, con contraste por
+   superficie (skill «Estilo UI»). Esta capa va al final para
+   normalizar las familias de controles de toda la app; los bordes
+   quedan para divisores estructurales y semántica de peligro.
+   ============================================================ */
+
+:root {
+  --pnb-surface: var(--md-card-bg);
+  --pnb-fill: 30%;
+  --pnb-fill-hover: 40%;
+  --pnb-text: color-mix(
+    in srgb,
+    var(--accent) 55%,
+    var(--md-sys-color-on-surface)
+  );
+}
+
+[data-theme="dark"] {
+  --pnb-fill: 22%;
+  --pnb-fill-hover: 32%;
+}
+
+/* --- Botones ------------------------------------------------- */
+
+.button {
+  border: 0;
+  padding: 8px 15px;
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+  box-shadow: none;
+}
+
+.button:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill-hover),
+    var(--pnb-surface)
+  );
+  box-shadow: none;
+  filter: none;
+}
+
+/* Acción primaria / estado sólido: acento pleno y texto de contraste. */
+.button.filled {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.button.filled:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) 92%,
+    var(--md-sys-color-on-surface)
+  );
+  box-shadow: none;
+  filter: none;
+}
+
+.button.tonal,
+.button.secondary {
+  border: 0;
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+.button.tonal:hover,
+.button.secondary:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill-hover),
+    var(--pnb-surface)
+  );
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--pnb-text);
+}
+
+.button.ghost:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+/* Excepción semántica: peligro conserva su color. */
+.button.danger {
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error, #ffffff);
+}
+
+.icon-button {
+  border-radius: var(--md-radius-sm);
+  color: var(--pnb-text);
+}
+
+.icon-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+/* --- Campos de texto y búsqueda ------------------------------- */
+
+.text-field,
+.inline-form .text-field {
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Se quita la decoración nativa salvo la × de búsqueda, que es la única
+   forma de vaciar el campo de filtro de Tareas. */
+.text-field[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.text-field:focus,
+.inline-form .text-field:focus {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill-hover),
+    var(--pnb-surface)
+  );
+}
+
+/* --- Selector personalizado ---------------------------------- */
+
+.custom-select-trigger {
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.custom-select-trigger:hover:not(:disabled) {
+  border: 0;
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+.custom-select-trigger:focus-visible {
+  border: 0;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.custom-select.is-open .custom-select-trigger {
+  border: 0;
+  box-shadow: none;
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill-hover),
+    var(--pnb-surface)
+  );
+}
+
+.custom-select-menu {
+  --pnb-surface: var(--md-sys-color-surface-container-high);
+  border: 0;
+  border-radius: var(--md-radius-md);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-elevation-2);
+}
+
+.custom-select-option {
+  border-radius: var(--md-radius-xs);
+}
+
+.custom-select-option.is-active {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+.custom-select-option.is-selected {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.custom-select-option.is-selected .custom-select-option-subtitle {
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
+}
+
+.custom-select-option.is-selected .custom-select-check {
+  stroke: var(--on-accent);
+}
+
+/* --- Pestañas, chips y segmentos ------------------------------ */
+
+.tabs-strip {
+  gap: 6px;
+}
+
+.tab-button {
+  border-radius: var(--md-radius-pill);
+}
+
+.tab-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+.tab-button.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tab-button.is-active::after {
+  display: none;
+}
+
+.tab-button.is-active .tab-badge {
+  background: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  color: var(--on-accent);
+}
+
+.segmented,
+.study-range {
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.segment:hover,
+.chip-toggle:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+.segment.is-selected,
+.chip-toggle.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* --- Navegación lateral --------------------------------------- */
+
+.nav-item:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+.nav-item.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.nav-item.is-active .nav-icon {
+  filter: none;
+}
+
+/* --- Contenedores -------------------------------------------- */
+
+.card,
+.status-card,
+.next-card,
+.feature,
+.task-board,
+.academic-panel,
+.nested-card,
+.priority-row,
+.setting-toggle {
+  border: 0;
+  box-shadow: none;
+}
+
+.setting-toggle:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+/* Los menús flotantes pierden el borde pero conservan su elevación. */
+.date-picker {
+  border: 0;
+}
+
+/* --- Contenedores de datos y controles restantes -------------- */
+
+.status-grid div,
+.notice,
+.confirm-card,
+.task-composer,
+.task-row,
+.study-cycle,
+.cycle-subject,
+.mini-item,
+.item-badge,
+.subject-card,
+.attendance-button,
+.overlap-row,
+.attendance-summary,
+.grade-summary,
+.inline-form.study-detail-block,
+.status-pill,
+.modal {
+  border: 0;
+}
+
+.status-grid div,
+.notice,
+.task-row,
+.study-cycle,
+.mini-item,
+.overlap-row,
+.attendance-summary,
+.grade-summary {
+  background: var(--md-sys-color-surface-container-low);
+}
+
+/* Contraste por superficie en hover, no por contorno. */
+.task-row:hover,
+.mini-item:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+.mini-item.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.mini-item.is-active .quiet {
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
+}
+
+/* El confirm-card conserva el tinte semántico de peligro. */
+.confirm-card {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-error) 10%,
+    var(--md-sys-color-surface-container)
+  );
+}
+
+.accent-swatch {
+  border: 0;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.accent-swatch:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+.accent-swatch.is-selected {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.button-chip {
+  border: 0;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.attendance-button {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+.attendance-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill-hover),
+    var(--pnb-surface)
+  );
+  color: var(--pnb-text);
+}
+
+.attendance-button.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.status-pill {
+  background: color-mix(
+    in srgb,
+    var(--accent) var(--pnb-fill),
+    var(--pnb-surface)
+  );
+}
+
+/* Las sombras de hover y de estado también desaparecen: el PNB se define
+   por superficie, no por elevación. */
+.card:hover,
+.next-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.status-card.is-next {
+  box-shadow: none;
+}
+
+.task-composer,
+.task-row,
+.study-cycle,
+.cycle-subject,
+.mini-item,
+.item-badge,
+.subject-card,
+.attendance-button,
+.overlap-row,
+.attendance-summary,
+.grade-summary,
+.inline-form.study-detail-block,
+.status-pill {
+  box-shadow: none;
+}
+
+/* --- Transición al cambiar de sección ------------------------- */
+
+/* App.tsx remonta <main> con key={active}: la animación se reinicia en cada
+   cambio de sección y no se reproduce al restaurar la ventana desde la
+   bandeja (la app sigue viva en segundo plano). */
+.section-transition {
+  animation: section-enter 220ms var(--md-motion-ease) both;
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-transition {
+    animation: none;
+  }
+}
+
+/* --- Soporte RTL (árabe) --------------------------------------- */
+
+/* El layout flex/grid se espeja solo con el atributo dir; aquí solo se
+   corrigen las propiedades físicas (bordes, márgenes, paddings). */
+
+[dir="rtl"] .topbar {
+  padding: 0 24px 0 10px;
+}
+
+[dir="rtl"] .window-controls {
+  border-right: 1px solid var(--chrome-border);
+  border-left: 0;
+}
+
+[dir="rtl"] .nav-rail {
+  border-left: 1px solid var(--chrome-border);
+  border-right: 0;
+}
+
+[dir="rtl"] .button + .button {
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+[dir="rtl"] .button-chip {
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+[dir="rtl"] .checklist li {
+  padding-right: 28px;
+  padding-left: 0;
+}
+
+[dir="rtl"] .checklist li::before {
+  right: 0;
+  left: auto;
+}
+
+[dir="rtl"] .checklist li.done::after {
+  right: 5px;
+  left: auto;
+}
+
+[dir="rtl"] .date-field > .text-field {
+  padding-right: 18px;
+  padding-left: 40px;
+}
+
+[dir="rtl"] .date-field-button {
+  right: auto;
+  left: 4px;
+}
+
+[dir="rtl"] .custom-select-menu,
+[dir="rtl"] .date-picker {
+  right: 0;
+  left: auto;
+}
+
+@media (max-width: 760px) {
+  [dir="rtl"] .nav-rail {
+    border-left: 0;
+  }
+}
+
+
+
+
+/* --- Radios PNB: escala de la app, no píldoras de 999 px ------ */
+
+.segmented,
+.study-range {
+  border-radius: var(--md-radius-md);
+}
+
+.segment {
+  border-radius: calc(var(--md-radius-md) - 4px);
+}
+
+.chip-toggle {
+  border-radius: calc(var(--md-radius-md) - 3px);
+}
+
+.accent-swatch,
+.tab-button,
+.status-pill,
+.date-picker {
+  border-radius: var(--md-radius-md);
+}
+
+/* El chip del acento es bajo (~28 px): con md quedaría como píldora perfecta
+   y no se distinguiría del resto de controles PNB. */
+.accent-swatch {
+  border-radius: var(--md-radius-sm);
+}
+
+.button-chip,
+.count-chip,
+.tab-badge,
+.item-badge,
+.kind-chip,
+.priority-chip,
+.tag-chip,
+.strength-chip {
+  border-radius: var(--md-radius-sm);
+}
+
+/* --- Transiciones al cambiar tema o acento -------------------- */
+
+/* applyTheme() reescribe los tokens en :root: sin esto, las superficies
+   cambian de golpe (microflash) al elegir modo o acento en Ajustes. */
+body,
+.topbar,
+.nav-rail,
+.nav-group-toggle,
+.nav-item,
+.main,
+.hero,
+.card,
+.status-card,
+.next-card,
+.feature,
+.task-board,
+.academic-panel,
+.modal,
+.notice,
+.status-grid div,
+.setting-toggle,
+.segmented,
+.study-range,
+.accent-swatch,
+.icon-button,
+.tab-button,
+.segment,
+.chip-toggle,
+.text-field,
+.custom-select-trigger,
+.custom-select-menu,
+.date-picker,
+.status-pill,
+.task-row,
+.mini-item,
+.study-cycle {
+  transition:
+    background-color 200ms var(--md-motion-ease),
+    color 200ms var(--md-motion-ease),
+    border-color 200ms var(--md-motion-ease),
+    box-shadow 200ms var(--md-motion-ease);
 }

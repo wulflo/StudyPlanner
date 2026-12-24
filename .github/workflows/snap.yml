@@ -12,6 +12,11 @@ on:
           - stable
           - beta
           - edge
+      publicar:
+        description: "Publicar en la Snap Store (desmarcado = solo compilar y subir artefacto)"
+        required: false
+        default: false
+        type: boolean
   pull_request:
     paths:
       - "snap/**"
@@ -52,10 +57,11 @@ jobs:
           path: ${{ steps.build.outputs.snap }}
           if-no-files-found: error
 
-      # Solo se publica al lanzar el workflow a mano. Los builds de pull_request
-      # (incluidos los de forks, sin acceso a secretos) nunca suben a la tienda.
+      # Solo se publica si se marca "publicar" al lanzar el workflow a mano.
+      # Los builds de pull_request (incluidos los de forks, sin acceso a
+      # secretos) y los dispatch sin publicar nunca suben a la tienda.
       - name: Publicar en la Snap Store
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.publicar
         uses: snapcore/action-publish@d383e5c99f47316f8c8d74be837f6a77455ec5a6 # v1.2.0
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}

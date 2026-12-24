@@ -71,6 +71,9 @@ macOS la instancia única funciona sin configuración adicional.
 - `.github/workflows/snap-promote.yml` — promoción de una revisión existente a otro canal, sin recompilar.
 - `scripts/check-snap-version.sh` — exige que la versión del snap coincida con
   `src-tauri/tauri.conf.json`.
+- `scripts/sync-packaging-version.mjs` (`npm run version:sync`) — sincroniza
+  `snapcraft.yaml` y el metainfo de Flatpak desde `package.json`; lo llama
+  `scripts/bump-version.mjs` (`npm run release:bump -- X.Y.Z`).
 
 ## Build local
 
@@ -103,11 +106,14 @@ en `snap/**`. Pasos:
 3. `snapcore/action-build@v1`.
 4. Subida del `.snap` como artefacto `study-planner-snap`.
 5. `snapcore/action-publish@v1` al canal elegido (`stable` por defecto, `beta` o
-   `edge` para pruebas), **solo** en `workflow_dispatch`.
+   `edge` para pruebas), **solo** si se lanza a mano y se marca `publicar`.
 
 Los builds de `pull_request` nunca publican: no reciben secretos y el paso de
-publicación está condicionado al disparo manual. Para publicar una revisión hay
-que lanzar el workflow «Snap» a mano desde la pestaña Actions y elegir el canal.
+publicación está condicionado al disparo manual con `publicar: true`. Al lanzar
+«Snap» a mano, **desmarcar `publicar`** reconstruye el snap (por ejemplo para
+tomar paquetes de seguridad actualizados del archivo de Ubuntu) y deja el `.snap`
+como artefacto sin tocar la tienda; marcar `publicar` además lo sube y libera en
+el canal elegido.
 
 ## Promover una revisión
 

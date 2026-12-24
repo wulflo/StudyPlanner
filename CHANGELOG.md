@@ -2,6 +2,27 @@
 
 Todos los cambios relevantes de Study Planner se registran acá. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado pretende seguir [SemVer](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Agregado
+
+- Splash de arranque con el logo y barra de carga de acento; se retira solo y se elimina del DOM para que no reaparezca al restaurar la ventana desde la bandeja.
+- Transición de entrada al cambiar de sección (desactivada con `prefers-reduced-motion`).
+- Idiomas **hindi** (`hi`) y **árabe** (`ar`), con dirección RTL para el árabe.
+- Protocolo **PNB** (controles sin borde ni sombra, contraste por superficie) aplicado a botones, campos, selectores, pestañas, chips y contenedores, con la escala de radios de la app (contenedor `md` y controles anidados `sm`) en vez de píldoras de 999 px.
+
+### Cambiado
+
+- Las superficies (fondo, contenedores, tarjeta, chrome y barra lateral) derivan de una sola rampa generada desde el hue del acento, con rotaciones pequeñas por elevación, en vez de mezclar bases neutras fijas.
+- La barra lateral gana jerarquía (grupos compactos y secciones indentadas) y en ancho angosto pasa a un riel de secciones sin cabeceras de grupo duplicadas.
+- Los cambios de tema o acento se animan para evitar el microflash al aplicarlos.
+
+## [0.2.6] — 2026-12-23
+
+### Corregido
+
+- Snap reconstruido sobre `core24` y la extensión `gnome` con paquetes de Ubuntu 24.04 actualizados, para resolver los avisos de seguridad (USN) detectados en la revisión publicada.
+
 ## [0.2.5] — 2026-11-23 — Borrados desbloqueados, término vigente y formularios consistentes
 
 ### Agregado

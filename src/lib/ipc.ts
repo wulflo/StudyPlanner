@@ -1502,7 +1502,9 @@ export async function getAppLocale(): Promise<string | null> {
   return invoke<string | null>("get_app_locale");
 }
 
-export async function setAppLocale(locale: "en" | "es"): Promise<void> {
+export async function setAppLocale(
+  locale: "en" | "es" | "hi" | "ar",
+): Promise<void> {
   return invoke<void>("set_app_locale", { locale });
 }
 

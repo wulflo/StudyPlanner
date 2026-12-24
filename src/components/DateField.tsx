@@ -1,5 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { intlLocale, useTranslation } from "../lib/i18n";
+import {
+  getDateFnsLocale,
+  intlLocale,
+  useTranslation,
+} from "../lib/i18n";
 
 type DateParts = { year: number; month: number; day: number };
 
@@ -225,7 +229,7 @@ export function DateField({
     });
   }
 
-  const weekStart = locale.startsWith("en") ? 0 : 1;
+  const weekStart = getDateFnsLocale(i18n.language).options?.weekStartsOn ?? 1;
   const firstOfMonth = new Date(view.year, view.month - 1, 1);
   const offset = (firstOfMonth.getDay() - weekStart + 7) % 7;
   const gridStart = new Date(view.year, view.month - 1, 1 - offset);

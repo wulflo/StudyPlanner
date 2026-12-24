@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "./App";
@@ -52,7 +52,7 @@ describe("App en navegador", () => {
     expect(screen.getByRole("button", { name: "Hoy" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tareas" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Expandir sección Academia" }),
+      screen.getByRole("button", { name: "Materias" }),
     ).toBeInTheDocument();
   });
 
@@ -85,17 +85,19 @@ describe("App en navegador", () => {
   it("colapsa los grupos de navegación y expande el grupo activo", async () => {
     window.localStorage.removeItem("study-planner.nav.expanded");
     const user = userEvent.setup();
-    render(<App />);
+    const { container } = render(<App />);
 
-    const daily = screen.getByRole("button", {
-      name: "Contraer sección Diario",
-    });
+    // En el riel angosto las etiquetas de grupo se ocultan por diseño, así que
+    // se consulta el DOM directamente para probar la lógica de colapso.
+    const daily = container.querySelector<HTMLButtonElement>(
+      '[aria-controls="nav-group-daily"]',
+    );
     expect(daily).toHaveAttribute("aria-expanded", "true");
 
-    await user.click(daily);
+    fireEvent.click(daily as HTMLButtonElement);
 
     expect(
-      screen.getByRole("button", { name: "Expandir sección Diario" }),
+      container.querySelector('[aria-controls="nav-group-daily"]'),
     ).toHaveAttribute("aria-expanded", "false");
     expect(
       JSON.parse(
@@ -106,7 +108,7 @@ describe("App en navegador", () => {
     await goToSection(user, "Materias");
 
     expect(
-      screen.getByRole("button", { name: "Contraer sección Academia" }),
+      container.querySelector('[aria-controls="nav-group-academics"]'),
     ).toHaveAttribute("aria-expanded", "true");
   });
 

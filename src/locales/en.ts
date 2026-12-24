@@ -71,9 +71,6 @@ const en = {
       system: "System",
     },
   },
-  app: {
-    tagline: "Local · no accounts · no telemetry",
-  },
   today: {
     eyebrowReady: "Local vault · {{name}}",
     eyebrowFirst: "Getting started",

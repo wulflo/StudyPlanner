@@ -10,7 +10,7 @@ Horarios, materias, exámenes, notas, tareas, apuntes y repaso espaciado en una 
 Sin cuentas, sin nube y sin telemetría.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licencia)
-[![Status: v0.2.5](https://img.shields.io/badge/status-v0.2.5-brightgreen.svg)](CHANGELOG.md)
+[![Status: v0.2.6](https://img.shields.io/badge/status-v0.2.6-brightgreen.svg)](CHANGELOG.md)
 [![Tauri 2.12](https://img.shields.io/badge/Tauri-2.12-24C8D8?logo=tauri&logoColor=white)](https://tauri.app)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](#requisitos)
@@ -38,10 +38,11 @@ Sin cuentas, sin nube y sin telemetría.
 
 ## Estado del proyecto
 
-> **Las fases 0 a 5 están completas y publicadas.** `v0.2.5` incluye un actualizador firmado multiplataforma, notificaciones locales y empaquetado para Microsoft Store.
+> **Las fases 0 a 5 están completas y publicadas.** `v0.2.6` incluye un actualizador firmado multiplataforma, notificaciones locales y empaquetado para Microsoft Store.
 
 | Hito | Lo más destacado |
 | :--- | :--- |
+| **v0.2.6** | Snap reconstruido con paquetes de seguridad de Ubuntu 24.04 actualizados para resolver los avisos USN de la revisión publicada. |
 | **v0.2.5** | Se desbloquean los borrados (rotaciones guardadas, asistencia huérfana, tareas con subtareas); las materias de todos los años y términos son alcanzables en toda la app; el término vigente se abre por defecto. |
 | **v0.2.4** | Refinamiento integral de interfaz: bordes opacos, superficies derivadas del acento, filas de listas estructuradas y layout de Estudio corregido. |
 | **Distribución** | AppImage, `.deb`, `.rpm`, Snap, Windows (NSIS/MSI/MSIX) y macOS. |

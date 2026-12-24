@@ -164,12 +164,6 @@ export function materialTokens(
   const onPrimary = hexFromArgb(scheme.onPrimary);
   const primaryContainer = hexFromArgb(scheme.primaryContainer);
   const onPrimaryContainer = hexFromArgb(scheme.onPrimaryContainer);
-  const surface = hexFromArgb(scheme.surface);
-  const surfaceLow = tone(neutral, dark ? 12 : 96);
-  const surfaceContainer = tone(neutral, dark ? 16 : 94);
-  const surfaceHigh = tone(neutral, dark ? 22 : 92);
-  const surfaceLowest = tone(neutral, dark ? 4 : 100);
-  const surfaceHighest = tone(neutral, dark ? 26 : 90);
   const onSurface = hexFromArgb(scheme.onSurface);
   const onSurfaceVariant = hexFromArgb(scheme.onSurfaceVariant);
   const outline = hexFromArgb(scheme.outline);
@@ -181,13 +175,29 @@ export function materialTokens(
   const successHex = hexFromArgb(success.toInt());
   const warningHex = hexFromArgb(warning.toInt());
 
+  // Superficies: una sola familia derivada del hue del acento. Cada nivel de
+  // elevación rota el hue unos grados (con croma bajo) en vez de mezclar el
+  // acento con bases neutras fijas, que no combinaban entre sí.
+  const accentHue = Hct.fromInt(argbFromHex(accentSource(accent))).hue;
+  const surf = (toneValue: number, hueShift: number, chroma = 4) =>
+    hexFromArgb(Hct.from(accentHue + hueShift, chroma, toneValue).toInt());
+  const surface = surf(dark ? 7 : 98.5, 0, 3);
+  const surfaceLowest = surf(dark ? 4 : 100, 0, 2);
+  const surfaceLow = surf(dark ? 11 : 96, 5, 4);
+  const surfaceContainer = surf(dark ? 14 : 93, 9, 5);
+  const surfaceHigh = surf(dark ? 18 : 90, 13, 6);
+  const surfaceHighest = surf(dark ? 22 : 87, 17, 7);
+  const card = surf(dark ? 10 : 97.5, 3, 4);
+  const chrome = surf(dark ? 8 : 98, 1, 3);
+  const sidebar = surf(dark ? 10 : 95, 6, 5);
+
   return {
     "--accent": primary,
     "--accent-strong": primary,
     "--on-accent": onPrimary,
     "--accent-soft": primaryContainer,
     "--accent-ink": onPrimaryContainer,
-    "--bg": tone(neutral, dark ? 6 : 99),
+    "--bg": surface,
     "--surface": surface,
     "--surface-container-lowest": surfaceLowest,
     "--surface-container-low": surfaceLow,
@@ -237,6 +247,10 @@ export function materialTokens(
     "--md-sys-color-surface-container-low": surfaceLow,
     "--md-sys-color-surface-container": surfaceContainer,
     "--md-sys-color-surface-container-high": surfaceHigh,
+    "--md-card-bg": card,
+    "--chrome-bg": chrome,
+    "--sidebar-bg": sidebar,
+    "--pnb-surface": card,
     "--md-sys-color-on-surface": onSurface,
     "--md-sys-color-on-surface-variant": onSurfaceVariant,
     "--md-sys-color-outline": outline,

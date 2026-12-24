@@ -10,7 +10,7 @@ Schedules, subjects, exams, grades, tasks, notes, and spaced repetition in a sin
 No accounts, no cloud, no telemetry.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-[![Status: v0.2.5](https://img.shields.io/badge/status-v0.2.5-brightgreen.svg)](CHANGELOG.md)
+[![Status: v0.2.6](https://img.shields.io/badge/status-v0.2.6-brightgreen.svg)](CHANGELOG.md)
 [![Tauri 2.12](https://img.shields.io/badge/Tauri-2.12-24C8D8?logo=tauri&logoColor=white)](https://tauri.app)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](#requirements)
@@ -38,10 +38,11 @@ No accounts, no cloud, no telemetry.
 
 ## Project status
 
-> **Phases 0 through 5 are complete and released.** `v0.2.5` ships with a signed cross-platform updater, local notifications, and Microsoft Store packaging.
+> **Phases 0 through 5 are complete and released.** `v0.2.6` ships with a signed cross-platform updater, local notifications, and Microsoft Store packaging.
 
 | Milestone | Highlights |
 | :--- | :--- |
+| **v0.2.6** | Snap rebuilt with updated Ubuntu 24.04 security packages to address USN notices on the published revision. |
 | **v0.2.5** | Deletion dead ends fixed (saved rotations, orphan attendance, tasks with subtasks); subjects from every year and term reachable across the app; the current term opens by default. |
 | **v0.2.4** | Full UI/UX refinement: opaque borders, accent-derived surfaces, structured list rows, and a corrected Study layout. |
 | **Distribution** | AppImage, `.deb`, `.rpm`, Snap, Windows (NSIS/MSI/MSIX), and macOS. |

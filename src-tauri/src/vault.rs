@@ -2362,7 +2362,7 @@ pub fn get_app_locale(state: State<'_, AppState>) -> Result<Option<String>, Stri
 /// Guarda el idioma de la interfaz en la bóveda abierta.
 #[tauri::command]
 pub fn set_app_locale(locale: String, state: State<'_, AppState>) -> Result<(), String> {
-    if !matches!(locale.as_str(), "en" | "es") {
+    if !matches!(locale.as_str(), "en" | "es" | "hi" | "ar") {
         return Err("idioma no soportado: usá «en» o «es»".to_string());
     }
     state.with_store_opt(|store| {

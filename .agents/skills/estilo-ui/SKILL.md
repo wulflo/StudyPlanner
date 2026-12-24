@@ -56,6 +56,32 @@ pidan explícitamente.
    - `npm run typecheck` y `npm test` (o `npm run check`).
    - Si el cambio afecta a símbolos documentados, actualizar `docs/Estructure.md` (skill `Estructure`).
 
+## Protocolo PNB (controles sin borde)
+
+La superficie es el control: **sin borde ni sombra**, con contraste por fondo. El
+borde queda para divisores estructurales (topbar, rail, tabla) y semántica
+(peligro). La capa canónica está al final de `src/styles.css`.
+
+- Tokens: `--pnb-surface` (fondo del contenedor inmediato; `theme.ts` lo emite
+  desde la rampa de superficies), `--pnb-fill` (30 % de acento en claro, 22 % en
+  oscuro), `--pnb-fill-hover` (40 / 32 %) y `--pnb-text` (acento 55 % mezclado con
+  `--md-sys-color-on-surface`, para AA).
+- Campos (texto, búsqueda, `CustomSelect`): superficie hundida
+  `--md-sys-color-surface-container-low`, `appearance: none`; foco por cambio de
+  fondo o `:focus-visible` con `outline` de acento, nunca borde permanente.
+- Acciones (`.button`, `.segment`, `.chip-toggle`, `.attendance-button`):
+  relleno PNB; hover con `--pnb-fill-hover`; estado activo/seleccionado con
+  acento pleno y `--on-accent`.
+- Excepciones: peligro, separadores de tabla, muestras de color (`input[type=color]`)
+  y mutaciones sin bóveda.
+- Sin esquinas rectas: todo control lleva radio (`--md-radius-*`).
+- La rampa de superficies sale del hue del acento con rotaciones pequeñas y croma
+  bajo (`surf()` en `theme.ts`); no volver a mezclar el acento con bases neutras
+  fijas.
+- RTL (árabe): preferir propiedades lógicas (`text-align: start`) y añadir
+  overrides en el bloque `[dir="rtl"]` de `styles.css` para márgenes, paddings y
+  bordes físicos.
+
 ## Referencias rápidas
 
 | Qué | Dónde |

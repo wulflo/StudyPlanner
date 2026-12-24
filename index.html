@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link
@@ -15,9 +15,112 @@
       content="Study Planner: organización académica personal, estrictamente local."
     />
     <title>Study Planner</title>
+    <script src="/theme-boot.js"></script>
+    <style>
+      /* Splash de arranque: este bloque es la ÚNICA fuente de sus estilos
+         (styles.css no los redeclara). Se usan valores fijos a propósito
+         porque corre antes de que el tema genere sus tokens; con
+         data-theme ya aplicado desde theme-boot.js cada modo usa los suyos. */
+      html {
+        background: #fdfbff;
+      }
+      html[data-theme="dark"] {
+        background: #141218;
+      }
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        background: #fdfbff;
+        color: #1d1b20;
+        pointer-events: none;
+        transition:
+          opacity 240ms ease,
+          visibility 240ms ease;
+      }
+      html[data-theme="dark"] #app-splash {
+        background: #141218;
+        color: #e6e0e9;
+      }
+      #app-splash.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .app-splash-inner {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+      }
+      .app-splash-logo {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+      }
+      .app-splash-name {
+        margin: 0;
+        font:
+          650 1.05rem/1.3 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        letter-spacing: 0.01em;
+      }
+      .app-splash-bar {
+        width: 148px;
+        height: 4px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .app-splash-bar::before {
+        content: "";
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: #6750a4;
+        animation: app-splash-slide 1.2s ease-in-out infinite;
+      }
+      html[data-theme="dark"] .app-splash-bar::before {
+        background: #d0bcff;
+      }
+      @keyframes app-splash-slide {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(350%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-splash-bar::before {
+          animation: none;
+          width: 100%;
+        }
+        #app-splash {
+          transition: none;
+        }
+      }
+    </style>
   </head>
 
   <body>
+    <div id="app-splash" aria-hidden="true">
+      <div class="app-splash-inner">
+        <img
+          class="app-splash-logo"
+          src="/study-planner.png"
+          alt=""
+          width="88"
+          height="88"
+        />
+        <p class="app-splash-name">Study Planner</p>
+        <div class="app-splash-bar"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

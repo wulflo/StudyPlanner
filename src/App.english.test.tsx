@@ -26,9 +26,7 @@ describe("App en inglés", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Expand Academics section" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Subjects" })).toBeInTheDocument();
     expect(container.textContent ?? "").not.toMatch(/\b(Fase|Phase)\b/i);
   });
 
@@ -37,9 +35,6 @@ describe("App en inglés", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(
-      screen.getByRole("button", { name: "Expand System section" }),
-    );
     await user.click(await screen.findByRole("button", { name: "Settings" }));
 
     expect(

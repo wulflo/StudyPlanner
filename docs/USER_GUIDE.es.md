@@ -96,6 +96,11 @@ La barra lateral agrupa las secciones en padres que se pueden contraer:
 - Al elegir una sección, su grupo se abre automáticamente.
 - En ventanas angostas la barra se convierte en un riel de iconos. En ventanas
   muy angostas pasa a ser una barra horizontal con desplazamiento.
+- Al abrir la app aparece un splash breve con el logo mientras carga la
+  interfaz; se retira solo y no reaparece al restaurar la ventana desde la
+  bandeja, porque la app sigue viva en segundo plano.
+- Al cambiar de sección el contenido entra con una transición suave; se
+  desactiva si el sistema pide movimiento reducido.
 
 Cada sección empieza con una descripción breve. Si la bóveda no está
 configurada, las secciones de datos muestran un panel **Bóveda requerida** con
@@ -440,7 +445,7 @@ exportar produce bytes idénticos dentro de la misma versión.
 
 ### Idioma
 
-- La interfaz está disponible en **inglés** (predeterminado) y **español**.
+- La interfaz está disponible en **inglés** (predeterminado), **español**, **hindi** y **árabe**. El árabe se muestra de derecha a izquierda.
 - La elección se guarda en este dispositivo y en la bóveda, así que puede viajar
   con tus datos.
 - Las fechas y los números siguen el idioma elegido.

@@ -2,7 +2,7 @@
 
 > **Índice técnico detallado de Study Planner.**
 >
-> Versión del código indexada: **0.2.5** (`Cargo.toml`, `package.json`, `src-tauri/tauri.conf.json`).
+> Versión del código indexada: **0.2.6** (`Cargo.toml`, `package.json`, `src-tauri/tauri.conf.json`).
 > Fecha del índice: **2026-11-25**.
 >
 > Este documento **no modifica ni describe cambios en el código**: es un mapa de referencia.
@@ -18,7 +18,7 @@
 
 | Notación | Significado |
 | :--- | :--- |
-| `ruta/archivo.tsx:123` | Archivo y línea aproximada donde empieza el símbolo. Las líneas corresponden a la versión 0.2.5 y pueden moverse; el **nombre del símbolo** es el dato estable. |
+| `ruta/archivo.tsx:123` | Archivo y línea aproximada donde empieza el símbolo. Las líneas corresponden a la versión 0.2.6 y pueden moverse; el **nombre del símbolo** es el dato estable. |
 | `símbolo()` | Función o componente exportado (si es interno se indica). |
 | `#[tauri::command]` | Función Rust expuesta al frontend mediante `invoke("nombre")`. |
 | `[F]`, `[D]`, `[R]`, `[I]` | Capa: frontend, dominio (crates Rust puros), Rust/host, infraestructura. Se usan en §11. |
@@ -60,7 +60,7 @@
 ### 1.1 Capas y tecnologías
 
 ```
-   index.html (24 L) → src/main.tsx (12 L) → App.tsx (1130 L)
+   index.html (127 L) → src/main.tsx (15 L) → App.tsx (1128 L)
                               │                    │
               theme.ts / i18n.ts (singletons)      │ useState por sección
                                                    ▼
@@ -92,16 +92,23 @@
 
 ### 1.2 Arranque
 
-1. `index.html:22` carga `/src/main.tsx`.
-2. `main.tsx:6` ejecuta `applyStoredTheme()` (`theme.ts:266`) **antes** del render para
+1. `index.html` pinta el splash de arranque (`#app-splash`: logo y barra) con estilos
+   críticos inline; `/theme-boot.js` (`public/`) aplica `data-theme` antes del primer
+   pintado para que el splash no parpadee (script clásico, la CSP solo permite
+   `script-src 'self'`).
+2. `index.html` carga `/src/main.tsx` al final del body.
+3. `main.tsx:6` ejecuta `applyStoredTheme()` (`theme.ts:266`) **antes** del render para
    evitar parpadeo: lee `study-planner.theme` / `.accent` y escribe tokens CSS en `:root`.
-3. La evaluación de `App.tsx:5-11` inicializa i18next de forma sincrónica (`initAsync: false`).
-4. `main.tsx:8-12` monta `<React.StrictMode><App/></React.StrictMode>`.
-5. `App.tsx:696-742` `bootstrap()` (solo si `runningInTauri`, `ipc.ts:302`):
+4. La evaluación de `App.tsx:5-11` inicializa i18next de forma sincrónica (`initAsync: false`).
+5. `main.tsx:8-14` monta `<React.StrictMode><App/></React.StrictMode>` y llama a `dismissSplash()`.
+6. `App.tsx:696-742` `bootstrap()` (solo si `runningInTauri`, `ipc.ts:302`):
    `get_app_info` → `get_vault_status` → si procede `get_app_locale` (solo si no hay idioma
    guardado) → `list_tasks`. Un flag `cancelled` evita actualizar tras desmontar.
-6. Sin Tauri (tests / dev web) la app muestra el estado «primera vez» y deshabilita el
+7. Sin Tauri (tests / dev web) la app muestra el estado «primera vez» y deshabilita el
    selector de bóveda (`App.tsx:374`).
+8. `dismissSplash()` (`lib/splash.ts`, 45) mantiene el splash un mínimo de 420 ms, lo funde
+   240 ms y lo elimina del DOM: al restaurar la ventana desde la bandeja no reaparece
+   (la app sigue en segundo plano).
 
 ### 1.3 Navegación
 
@@ -150,16 +157,17 @@
 
 | Archivo | Líneas | Responsabilidad |
 | :--- | ---: | :--- |
-| `main.tsx` | 12 | Aplica tema guardado y monta React. |
-| `App.tsx` | 1130 | Shell, navegación, bóveda/tareas globales, `TodayView` y `VaultView`. |
-| `styles.css` | 3787 | Tokens Material, layout, componentes y media queries. |
+| `main.tsx` | 15 | Aplica tema guardado, monta React y retira el splash. |
+| `lib/splash.ts` | 45 | `dismissSplash()`: retira el splash de arranque una sola vez. |
+| `App.tsx` | 1128 | Shell, navegación, bóveda/tareas globales, `TodayView` y `VaultView`. |
+| `styles.css` | 4417 | Tokens Material, layout, componentes, PNB, RTL y media queries. |
 | `lib/ipc.ts` | 1527 | Tipos del dominio + ~105 wrappers `invoke`. |
-| `lib/i18n.ts` | 105 | i18next, idiomas, persistencia y locales de fecha. |
-| `lib/theme.ts` | 290 | Tema Material You, 3 modos, 8 acentos, tokens CSS. |
+| `lib/i18n.ts` | 125 | i18next, 4 idiomas, RTL, persistencia y locales de fecha. |
+| `lib/theme.ts` | 304 | Tema Material You, 3 modos, 8 acentos, rampa de superficies y tokens CSS. |
 | `lib/color.ts` | 36 | `safeColor()` para colores de materia importados. |
 | `lib/taskFilter.ts` | 85 | `parseTaskFilter()` defensivo de filtros guardados. |
 | `lib/term.ts` | 29 | `pickDefaultTerm()` (término que contiene hoy). |
-| `locales/en.ts` / `es.ts` | 965 / 969 | 18 namespaces de traducción. |
+| `locales/en.ts` / `es.ts` / `hi.ts` / `ar.ts` | 962 / 966 / 958 / 951 | 17 namespaces de traducción (4 idiomas). |
 | `views/AcademicView.tsx` | 1988 | Años, términos, materias, temas, plan por ciclos. |
 | `views/ScheduleView.tsx` | 1440 | Horario, franjas, rotación, feriados, excepciones, asistencia. |
 | `views/TasksView.tsx` | 1127 | Tareas, subtareas, etiquetas, filtros guardados y undo. |
@@ -178,7 +186,7 @@
 | `components/AttendanceButtons.tsx` | 68 | Botones P/A/T/J de asistencia. |
 | `components/WindowControls.tsx` | 119 | Minimizar/maximizar/cerrar. |
 | `components/ResizeHandles.tsx` | 104 | 8 tiradores que delegan resize a Tauri. |
-| `*.test.tsx`, `lib/*.test.ts` | — | 8 archivos, 74 pruebas (§8). |
+| `*.test.tsx`, `lib/*.test.ts` | — | 10 archivos, 82 pruebas (§8). |
 
 ### 2.2 Backend — workspace Rust
 
@@ -190,7 +198,7 @@
 | `study-planner-transfer` | `src/lib.rs` (~2042 con tests) | Formato canónico `.txt`, export/import con checksum y rollback. |
 | `study-planner-updater` | `src/lib.rs` (~1335), `updater.pub`, `examples/verify_release.rs` | Único crate con red: manifiesto, minisign, detección de runtime e instalación/rollback. |
 
-`Cargo.toml` (raíz): `version 0.2.5`, `edition 2024`, `authors = ["wulflo"]`,
+`Cargo.toml` (raíz): `version 0.2.6`, `edition 2024`, `authors = ["wulflo"]`,
 `license = "MIT OR Apache-2.0"`, `rust-version = 1.90`, resolver 3. `default-members`
 excluye `src-tauri` y `study-planner-updater`, por lo que `cargo test` por defecto cubre
 solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
@@ -338,6 +346,9 @@ solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
 - Handlers de bóveda: `chooseVault` 749, `createBackup` 782, `exportVault` 797,
   `importVault` 820, `restoreMainBackup` 846.
 - Navegación: `navigate` 894, `toggleGroup` 907; render de vistas 1009-1123.
+- El contenido vive en `<main className="main section-transition" key={active}>`: al
+  cambiar de sección se remonta y reproduce la animación `section-enter` (`styles.css`,
+  220 ms; desactivada con `prefers-reduced-motion`).
 
 ### 5.2 Vistas
 
@@ -370,30 +381,34 @@ solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
 
 ## 6. Interfaz: i18n, tema y CSS
 
-### 6.1 `src/lib/i18n.ts` (105)
+### 6.1 `src/lib/i18n.ts` (125)
 
-- `AppLanguage = "es"|"en"` (7), `LANGUAGES` (9), **inglés por defecto** (16),
-  `study-planner.language` (14).
-- `normalizeLanguage` 34, `hasStoredLanguage` 41, `readLanguage` 49, `intlLocale` 56
-  (`en-US`/`es-AR`), `getDateFnsLocale` 62, `setAppLanguage` 66.
-- i18next init 78-92; `useTranslation` re-exportado en 103; listener `languageChanged` 97-101.
-- Recursos: `src/locales/en.ts` y `es.ts`, 18 namespaces (`common`, `nav`, `app`, `today`,
+- `AppLanguage = "es"|"en"|"hi"|"ar"` (9), `LANGUAGES` (11, etiquetas autónimas),
+  **inglés por defecto** (18), `study-planner.language` (16).
+- `normalizeLanguage` 42, `hasStoredLanguage` 49, `readLanguage` 56, `intlLocale` 72
+  (`en-US`/`es-AR`/`hi-IN`/`ar`), `getDateFnsLocale` 78, `setAppLanguage` 82.
+- `applyDocumentLanguage` fija `lang` y `dir` en `<html>` (`rtl` solo para árabe);
+  i18next init ~95; `useTranslation` re-exportado al final; listener `languageChanged`.
+- Recursos: `src/locales/en.ts`, `es.ts`, `hi.ts` y `ar.ts`, 17 namespaces (`common`, `nav`, `today`,
   `tasks`, `vault`, `academic`, `schedule`, `calendar`, `exams`, `grades`, `study`,
   `strengths`, `stats`, `settings`, `date`, `attendance`, `window`).
 - El locale de la bóveda (`get_app_locale`/`set_app_locale`) solo se aplica si el usuario
   no eligió idioma localmente.
 
-### 6.2 `src/lib/theme.ts` (290)
+### 6.2 `src/lib/theme.ts` (304)
 
 - `ThemeMode = "system"|"light"|"dark"` (9), 8 `AccentId` (11), `THEME_MODES` 21,
   `ACCENTS` 30, `study-planner.theme` / `.accent` (86-87).
 - `resolveTheme` 132, `materialTokens` 150 (genera `--accent*` y espejos
-  `--md-sys-color-*` desde `@material/material-color-utilities`), `applyTheme` 254,
-  `applyStoredTheme` 266, `useTheme` 270 (suscrito a `prefers-color-scheme` en modo sistema).
+  `--md-sys-color-*` desde `@material/material-color-utilities`), `applyTheme` 268,
+  `applyStoredTheme` 281, `useTheme` 284 (suscrito a `prefers-color-scheme` en modo sistema).
+- La rampa de superficies (`surface`, contenedores, tarjeta, chrome y sidebar) se
+  deriva del hue del acento con rotaciones pequeñas y croma bajo (`surf()` dentro de
+  `materialTokens`); no se mezcla con bases neutras fijas.
 - Fondos sólidos a propósito: sin `backdrop-filter` para evitar artefactos en WebKitGTK
   con ventana sin decoraciones.
 
-### 6.3 `src/styles.css` (3787)
+### 6.3 `src/styles.css` (4417)
 
 - `:root` 1-125: tokens claros, `--md-elevation-*`, `--md-radius-*`, `--md-space-*` y
   tipografía Roboto Flex; `[data-theme="dark"]` 127-189; acentos 235-345.
@@ -403,6 +418,10 @@ solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
   `prefers-reduced-motion` 1988.
 - Colores de materia: `safeColor()` (`lib/color.ts:12`) solo acepta `#RGB`/`#RRGGBB` y
   cae a `#6750A4`; se inyectan como `--subject-color`.
+- Capa PNB al final del archivo: `--pnb-surface/fill/fill-hover/text` (30/40 % en claro,
+  22/32 % en oscuro) y normalización de botones, campos, `CustomSelect`, pestañas, chips
+  y navegación a controles sin borde ni sombra. La transición de sección
+  (`section-enter`) y el bloque `[dir="rtl"]` para árabe también viven aquí.
 
 ---
 
@@ -463,7 +482,7 @@ solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
 
 ## 8. Pruebas
 
-### 8.1 Frontend (Vitest, 8 archivos, 74 pruebas)
+### 8.1 Frontend (Vitest, 10 archivos, 82 pruebas)
 
 | Archivo | Pruebas | Cubre |
 | :--- | ---: | :--- |
@@ -473,6 +492,8 @@ solo core/store/transfer; `npm run rust:test` prueba los cinco crates.
 | `lib/taskFilter.test.ts` | 5 | `parseTaskFilter`: JSON inválido, tipos, campos desconocidos. |
 | `lib/color.test.ts` | 4 | `safeColor`: formatos, inyección y fallback. |
 | `lib/term.test.ts` | 3 | `pickDefaultTerm`: hoy, más reciente y vacío. |
+| `lib/splash.test.ts` | 2 | Retiro del splash de arranque con y sin elemento presente. |
+| `lib/locales.test.ts` | 6 | Paridad de claves y placeholders de es/hi/ar contra en. |
 | `App.english.test.tsx` | 2 | Arranque en inglés y cambio de idioma. |
 | `components/WindowControls.test.tsx` | 1 | `minimize/toggleMaximize/close/isMaximized/onResized`. |
 
@@ -505,7 +526,7 @@ Comandos: `npm run check` (typecheck + lint + test + build), `npm run rust:test`
 
 ### 9.2 Versión y firma
 
-- Versión `0.2.5` en `Cargo.toml` (workspace), `package.json`/lock, `tauri.conf.json` y
+- Versión `0.2.6` en `Cargo.toml` (workspace), `package.json`/lock, `tauri.conf.json` y
   `snap/snapcraft.yaml`; `scripts/check-snap-version.sh` exige que snap y Tauri coincidan.
 - Los scripts de release validan que el tag `vX.Y.Z` coincida con la versión de Tauri.
 - Firma minisign con `TAURI_SIGNING_PRIVATE_KEY(_PASSWORD)`; clave pública versionada en
@@ -561,6 +582,9 @@ Comandos: `npm run check` (typecheck + lint + test + build), `npm run rust:test`
 | Fortalezas y repaso SM-2 | `[F] StrengthsView.tsx:32` → `[R] review_topic` (`vault.rs:2209`) → `[D] core/study.rs` |
 | Estadísticas | `[F] StatsView.tsx:17` → `get_study_stats` (`vault.rs:2335`) |
 | Tema/acento/idioma | `[F] theme.ts:270`, `i18n.ts:66`, `SettingsView.tsx:360-443` → `get/set_app_locale` |
+| Splash de arranque y transición de sección | `[F] index.html #app-splash` + `public/theme-boot.js` → `[F] lib/splash.ts` (`dismissSplash`); `.section-transition` en `styles.css` |
+| Idiomas (es/en/hi/ar) y RTL | `[F] lib/i18n.ts` (`applyDocumentLanguage` fija `dir`) → `src/locales/*` → `[R] get/set_app_locale` (`vault.rs:2349`) |
+| PNB y rampa de superficies | `[F]` capa PNB al final de `styles.css` + `surf()` en `theme.ts` |
 | Updater y notificaciones | `[F] SettingsView.tsx:469+` → `[R] updater.rs`, `notifications.rs` |
 | Ventana sin marco y redimensionado | `[F] WindowControls.tsx:37`, `ResizeHandles.tsx:36` (API de ventana) |
 | Autor del instalador | `[I] Cargo.toml authors`, `tauri.conf.json publisher`, `store-msix.yml` (`wulflo`) |

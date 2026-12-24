@@ -44,7 +44,6 @@ import "./styles.css";
 const navGroups = [
   {
     id: "daily",
-    icon: "daily",
     items: [
       { id: "today", icon: "today" },
       { id: "calendar", icon: "calendar" },
@@ -53,7 +52,6 @@ const navGroups = [
   },
   {
     id: "academics",
-    icon: "academics",
     items: [
       { id: "subjects", icon: "subjects" },
       { id: "schedule", icon: "schedule" },
@@ -63,7 +61,6 @@ const navGroups = [
   },
   {
     id: "study",
-    icon: "studyGroup",
     items: [
       { id: "study", icon: "study" },
       { id: "strengths", icon: "strengths" },
@@ -72,7 +69,6 @@ const navGroups = [
   },
   {
     id: "system",
-    icon: "system",
     items: [
       { id: "vault", icon: "vault" },
       { id: "settings", icon: "settings" },
@@ -932,7 +928,6 @@ function App() {
         </div>
         <div className="topbar-end">
           <div className="topbar-meta">
-            <span className="quiet">{t("app.tagline")}</span>
             <span className="version">{info ? `v${info.version}` : null}</span>
           </div>
           <WindowControls />
@@ -948,6 +943,10 @@ function App() {
               <div
                 className={`nav-group${
                   expanded ? " is-expanded" : " is-collapsed"
+                }${
+                  group.items.some((item) => item.id === active)
+                    ? " has-active"
+                    : ""
                 }`}
                 key={group.id}
               >
@@ -963,7 +962,6 @@ function App() {
                   title={t(`nav.groups.${group.id}`)}
                   onClick={() => toggleGroup(group.id)}
                 >
-                  <Icon name={group.icon} />
                   <span className="nav-group-label">
                     {t(`nav.groups.${group.id}`)}
                   </span>
@@ -999,7 +997,7 @@ function App() {
           })}
         </nav>
 
-        <main className="main">
+        <main className="main section-transition" key={active}>
           {error ? (
             <p className="notice error" role="alert">
               {error}

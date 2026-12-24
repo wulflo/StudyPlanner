@@ -92,6 +92,11 @@ The sidebar groups sections into collapsible parents:
 - Selecting a section opens its group automatically.
 - In narrow windows the sidebar becomes an icon rail. On very narrow windows it
   becomes a horizontal scrolling bar.
+- A brief splash with the logo shows while the interface loads; it dismisses
+  itself and does not reappear when the window is restored from the tray,
+  because the app keeps running in the background.
+- Switching sections animates the content in; the motion is disabled when the
+  system asks for reduced motion.
 
 Every section starts with a short description. When the vault is not configured,
 data sections show a **Vault required** panel with a direct shortcut to the
@@ -419,7 +424,7 @@ produces identical bytes within the same version.
 
 ### Language
 
-- The interface is available in **English** (default) and **Spanish**.
+- The interface is available in **English** (default), **Spanish**, **Hindi** and **Arabic**. Arabic is displayed right to left.
 - The choice is saved on this device and in the vault, so it can travel with
   your data.
 - Dates and numbers follow the selected language.

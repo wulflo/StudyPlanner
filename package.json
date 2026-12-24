@@ -1,7 +1,7 @@
 {
   "name": "study-planner",
   "private": true,
-  "version": "0.2.5",
+  "version": "0.2.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -18,6 +18,8 @@
     "rust:clippy": "cargo clippy -p study-planner-core -p study-planner-store -p study-planner-transfer -p study-planner-updater -p study-planner --all-targets -- -D warnings",
     "rust:test": "cargo test -p study-planner-core -p study-planner-store -p study-planner-transfer -p study-planner-updater && cargo test -p study-planner",
     "check:all": "npm run check && npm run rust:fmt && npm run rust:clippy && npm run rust:test",
+    "version:sync": "node scripts/sync-packaging-version.mjs",
+    "release:bump": "node scripts/bump-version.mjs",
     "flatpak:submission": "node scripts/flatpak-submission.mjs"
   },
   "dependencies": {

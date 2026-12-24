@@ -71,9 +71,6 @@ const es = {
       system: "Sistema",
     },
   },
-  app: {
-    tagline: "Local · sin cuentas · sin telemetría",
-  },
   today: {
     eyebrowReady: "Bóveda local · {{name}}",
     eyebrowFirst: "Primeros pasos",

@@ -13,7 +13,14 @@
  * No abre el PR (política de IA de Flathub): solo prepara los archivos.
  */
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,13 +28,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(ROOT, "packaging/flatpak/flathub");
 const OUT = path.join(ROOT, "packaging/flatpak/submission");
 const APP_ID = "io.github.wulflo.StudyPlanner";
-const version = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+const version = JSON.parse(
+  readFileSync(path.join(ROOT, "package.json"), "utf8"),
+).version;
 const tag = `v${version}`;
 let commit = "";
 try {
-  commit = execSync(`git rev-list -n 1 ${tag}`, { cwd: ROOT, encoding: "utf8" }).trim();
+  commit = execSync(`git rev-list -n 1 ${tag}`, {
+    cwd: ROOT,
+    encoding: "utf8",
+  }).trim();
 } catch {
-  console.error(`No existe el tag ${tag}. Crea la release antes de generar el envío.`);
+  console.error(
+    `No existe el tag ${tag}. Crea la release antes de generar el envío.`,
+  );
   process.exit(1);
 }
 
@@ -64,13 +78,13 @@ manifest = requireText(
           tag-pattern: "^v([0-9.]+)$"
           is-main-source: true
 `,
-  "la fuente dir"
+  "la fuente dir",
 );
 manifest = requireText(
   manifest,
   "path: ../../../src-tauri/icons/128x128@2x.png",
   "path: 128x128@2x.png",
-  "la ruta del icono"
+  "la ruta del icono",
 );
 
 rmSync(OUT, { recursive: true, force: true });
@@ -85,14 +99,16 @@ for (const name of [
 ]) {
   const from = path.join(SOURCE, name);
   if (!existsSync(from)) {
-    console.error(`Falta ${from}: genera las fuentes de dependencias antes (ver README de flathub).`);
+    console.error(
+      `Falta ${from}: genera las fuentes de dependencias antes (ver README de flathub).`,
+    );
     process.exit(1);
   }
   copyFileSync(from, path.join(OUT, name));
 }
 copyFileSync(
   path.join(ROOT, "src-tauri/icons/128x128@2x.png"),
-  path.join(OUT, "128x128@2x.png")
+  path.join(OUT, "128x128@2x.png"),
 );
 
 writeFileSync(
@@ -106,7 +122,7 @@ writeFileSync(
   built-in updater detects the sandbox and defers to Flathub.
 - \`--share=ipc\`, \`--socket=wayland\`, \`--socket=fallback-x11\`, \`--device=dri\`:
   standard WebKitGTK window and rendering access.
-`
+`,
 );
 
 writeFileSync(
@@ -120,7 +136,9 @@ contra \`new-pr\` con el título \`Add ${APP_ID}\`.
 El PR, su descripción (puedes partir de \`PERMISSIONS.md\`) y las respuestas a los
 revisores debes escribirlos tú: la política de IA de Flathub no permite que los
 genere un agente.
-`
+`,
 );
 
-console.log(`Envío ${tag} (${commit.slice(0, 7)}) preparado en ${path.relative(ROOT, OUT)}/`);
+console.log(
+  `Envío ${tag} (${commit.slice(0, 7)}) preparado en ${path.relative(ROOT, OUT)}/`,
+);

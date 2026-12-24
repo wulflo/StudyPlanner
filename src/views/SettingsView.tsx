@@ -433,9 +433,7 @@ export function SettingsView({
                     }
                   }}
                 >
-                  {option.id === "es"
-                    ? t("settings.spanish")
-                    : t("settings.english")}
+                  {option.label}
                 </button>
               ))}
             </fieldset>
