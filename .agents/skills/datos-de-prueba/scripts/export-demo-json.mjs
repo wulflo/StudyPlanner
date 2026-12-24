@@ -11,8 +11,8 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 
@@ -93,7 +93,10 @@ const vaultId = db
   .get();
 db.close();
 
-data.meta = { vaultId: vaultId?.value ?? null, exportedAt: new Date().toISOString() };
+data.meta = {
+  vaultId: vaultId?.value ?? null,
+  exportedAt: new Date().toISOString(),
+};
 
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, `${JSON.stringify(data, null, 2)}\n`);

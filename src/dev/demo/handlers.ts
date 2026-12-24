@@ -30,7 +30,6 @@ import type {
   VaultStatus,
 } from "../../lib/ipc";
 import { nextClass, weekSchedule } from "./schedule";
-import { studyPriorities, studyStats, topicStudies } from "./study";
 import {
   addDays,
   findById,
@@ -41,6 +40,7 @@ import {
   state,
   ymd,
 } from "./state";
+import { studyPriorities, studyStats, topicStudies } from "./study";
 
 type Args = Record<string, unknown>;
 
@@ -153,7 +153,8 @@ function applyTaskInput(task: Task, input: TaskInput): Task {
   task.important = input.important;
   task.estimateMinutes = input.estimateMinutes;
   task.status = input.status;
-  task.completedAt = input.status === "done" ? (task.completedAt ?? nowIso()) : null;
+  task.completedAt =
+    input.status === "done" ? (task.completedAt ?? nowIso()) : null;
   task.recurrence = input.recurrence;
   task.tags = state.tags.filter((tag) => input.tagIds.includes(tag.id));
   task.updatedAt = nowIso();
@@ -163,8 +164,7 @@ function applyTaskInput(task: Task, input: TaskInput): Task {
 function matchesTaskFilter(task: Task, filter: Args): boolean {
   const search = text(filter.text).toLowerCase();
   const status = text(filter.status);
-  const priority =
-    filter.priority == null ? null : int(filter.priority);
+  const priority = filter.priority == null ? null : int(filter.priority);
   const tagId = text(filter.tagId);
   const subjectId = text(filter.subjectId);
   const dueFrom = text(filter.dueFrom);
@@ -185,10 +185,7 @@ function matchesTaskFilter(task: Task, filter: Args): boolean {
   } else if (status && task.status !== status) {
     return false;
   }
-  if (
-    priority !== null &&
-    PRIORITY_NAMES.indexOf(task.priority) !== priority
-  ) {
+  if (priority !== null && PRIORITY_NAMES.indexOf(task.priority) !== priority) {
     return false;
   }
   if (tagId && !task.tags.some((tag) => tag.id === tagId)) {
@@ -268,8 +265,7 @@ function subjectGrade(subjectId: string): SubjectGrade {
     scaleId: scale?.id ?? null,
     finalBp,
     finalCp,
-    passed:
-      finalCp === null || scale === null ? null : finalCp >= scale.passCp,
+    passed: finalCp === null || scale === null ? null : finalCp >= scale.passCp,
     categories: categoryGrades,
   };
 }
@@ -513,7 +509,9 @@ export async function handleDemoCommand(
         resultScoreCp:
           input.resultScoreCp == null ? null : int(input.resultScoreCp),
         resultMaxCp: input.resultMaxCp == null ? null : int(input.resultMaxCp),
-        resultStatus: text(input.resultStatus || "pending") as Exam["resultStatus"],
+        resultStatus: text(
+          input.resultStatus || "pending",
+        ) as Exam["resultStatus"],
         notes: input.notes == null ? null : text(input.notes),
         createdAt: nowIso(),
         updatedAt: nowIso(),
@@ -537,7 +535,9 @@ export async function handleDemoCommand(
         resultScoreCp:
           input.resultScoreCp == null ? null : int(input.resultScoreCp),
         resultMaxCp: input.resultMaxCp == null ? null : int(input.resultMaxCp),
-        resultStatus: text(input.resultStatus || "pending") as Exam["resultStatus"],
+        resultStatus: text(
+          input.resultStatus || "pending",
+        ) as Exam["resultStatus"],
         notes: input.notes == null ? null : text(input.notes),
         updatedAt: nowIso(),
       });
@@ -545,7 +545,9 @@ export async function handleDemoCommand(
     }
     case "delete_exam": {
       const id = text(args.id);
-      for (const link of state.examTopics.filter((item) => item.examId === id)) {
+      for (const link of state.examTopics.filter(
+        (item) => item.examId === id,
+      )) {
         removeById(state.examTopics, link.id);
       }
       for (const entry of state.entries.filter((item) => item.examId === id)) {
@@ -566,8 +568,7 @@ export async function handleDemoCommand(
         parentTopicId:
           input.parentTopicId == null ? null : text(input.parentTopicId),
         name: text(input.name),
-        description:
-          input.description == null ? null : text(input.description),
+        description: input.description == null ? null : text(input.description),
         sortOrder: int(input.sortOrder),
         createdAt: nowIso(),
         updatedAt: nowIso(),
@@ -961,7 +962,9 @@ export async function handleDemoCommand(
         weekday: int(input.weekday),
         startTime: text(input.startTime),
         endTime: text(input.endTime),
-        recurrence: text(input.recurrence || "weekly") as ClassSlot["recurrence"],
+        recurrence: text(
+          input.recurrence || "weekly",
+        ) as ClassSlot["recurrence"],
         rotationKey: input.rotationKey == null ? null : text(input.rotationKey),
         validFrom: input.validFrom == null ? null : text(input.validFrom),
         validTo: input.validTo == null ? null : text(input.validTo),
@@ -982,7 +985,9 @@ export async function handleDemoCommand(
       slot.weekday = int(input.weekday);
       slot.startTime = text(input.startTime);
       slot.endTime = text(input.endTime);
-      slot.recurrence = text(input.recurrence || "weekly") as ClassSlot["recurrence"];
+      slot.recurrence = text(
+        input.recurrence || "weekly",
+      ) as ClassSlot["recurrence"];
       slot.rotationKey =
         input.rotationKey == null ? null : text(input.rotationKey);
       slot.validFrom = input.validFrom == null ? null : text(input.validFrom);
@@ -996,7 +1001,10 @@ export async function handleDemoCommand(
       removeById(state.slots, text(args.id));
       return undefined;
     case "get_rotation":
-      return state.rotations.find((item) => item.termId === text(args.termId)) ?? null;
+      return (
+        state.rotations.find((item) => item.termId === text(args.termId)) ??
+        null
+      );
     case "save_rotation": {
       const termId = text(args.termId);
       const input = record(args.input);
@@ -1063,9 +1071,7 @@ export async function handleDemoCommand(
           })
           .map((slot) => slot.id),
       );
-      return state.exceptions.filter((item) =>
-        slotIds.has(item.classSlotId),
-      );
+      return state.exceptions.filter((item) => slotIds.has(item.classSlotId));
     }
     case "create_class_exception": {
       const exception: ClassException = {
@@ -1244,9 +1250,7 @@ export async function handleDemoCommand(
               ? 6
               : Math.max(
                   1,
-                  Math.round(
-                    review.intervalDays * (review.easeFactorCp / 100),
-                  ),
+                  Math.round(review.intervalDays * (review.easeFactorCp / 100)),
                 );
       }
       review.easeFactorCp = Math.max(

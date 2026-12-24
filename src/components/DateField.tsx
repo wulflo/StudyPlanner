@@ -1,9 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import {
-  getDateFnsLocale,
-  intlLocale,
-  useTranslation,
-} from "../lib/i18n";
+import { getDateFnsLocale, intlLocale, useTranslation } from "../lib/i18n";
 
 type DateParts = { year: number; month: number; day: number };
 

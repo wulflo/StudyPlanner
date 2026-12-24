@@ -39,7 +39,11 @@ function makeOccurrence(
   slotId: string,
   date: Date,
   kind: ScheduleOccurrence["kind"],
-  exception: { newStartTime: string | null; newEndTime: string | null; newRoom: string | null } | null,
+  exception: {
+    newStartTime: string | null;
+    newEndTime: string | null;
+    newRoom: string | null;
+  } | null,
 ): ScheduleOccurrence {
   const slot = state.slots.find((item) => item.id === slotId);
   const subject = state.subjects.find((item) => item.id === slot?.subjectId);
@@ -91,7 +95,10 @@ export function weekOccurrences(
       if (slot.validTo && day > slot.validTo) {
         continue;
       }
-      if (slot.rotationKey && rotationLabel(date, termId) !== slot.rotationKey) {
+      if (
+        slot.rotationKey &&
+        rotationLabel(date, termId) !== slot.rotationKey
+      ) {
         continue;
       }
       const exception =
@@ -117,9 +124,7 @@ export function weekOccurrences(
     )) {
       const slot = slots.find((item) => item.id === exception.classSlotId);
       if (slot) {
-        occurrences.push(
-          makeOccurrence(slot.id, date, "extra", exception),
-        );
+        occurrences.push(makeOccurrence(slot.id, date, "extra", exception));
       }
     }
   }
@@ -131,9 +136,7 @@ export function weekOccurrences(
   );
 }
 
-export function weekOverlaps(
-  occurrences: ScheduleOccurrence[],
-): SlotOverlap[] {
+export function weekOverlaps(occurrences: ScheduleOccurrence[]): SlotOverlap[] {
   const overlaps = new Map<string, SlotOverlap>();
   for (let first = 0; first < occurrences.length; first += 1) {
     for (let second = first + 1; second < occurrences.length; second += 1) {
@@ -142,7 +145,8 @@ export function weekOverlaps(
       if (left.date !== right.date || left.slotId === right.slotId) {
         continue;
       }
-      const start = left.startTime > right.startTime ? left.startTime : right.startTime;
+      const start =
+        left.startTime > right.startTime ? left.startTime : right.startTime;
       const end = left.endTime < right.endTime ? left.endTime : right.endTime;
       if (start >= end) {
         continue;

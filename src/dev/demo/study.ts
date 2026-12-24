@@ -17,9 +17,7 @@ function daysBetween(from: string, to: string): number {
   );
 }
 
-export function classificationForScore(
-  score: number,
-): StrengthClassification {
+export function classificationForScore(score: number): StrengthClassification {
   const ratio = score / 5;
   if (ratio <= 0.4) {
     return "weak";
@@ -61,9 +59,7 @@ export function topicStudies(
     .sort((left, right) => left.sortOrder - right.sortOrder)
     .map((topic) => {
       const latest = latestAssessment(topic.id);
-      const derived = latest
-        ? classificationForScore(latest.score)
-        : "neutral";
+      const derived = latest ? classificationForScore(latest.score) : "neutral";
       const override =
         state.overrides.find((item) => item.topicId === topic.id) ?? null;
       return {
@@ -151,9 +147,7 @@ export function studyStats(from: string | null, today: string): StudyStats {
   const sessions = state.sessions.filter((session) => {
     const day = session.startedAt.slice(0, 10);
     return (
-      session.actualMinutes !== null &&
-      (!from || day >= from) &&
-      day <= today
+      session.actualMinutes !== null && (!from || day >= from) && day <= today
     );
   });
   const totalMinutes = sessions.reduce(
@@ -161,7 +155,9 @@ export function studyStats(from: string | null, today: string): StudyStats {
     0,
   );
 
-  const days = new Set(sessions.map((session) => session.startedAt.slice(0, 10)));
+  const days = new Set(
+    sessions.map((session) => session.startedAt.slice(0, 10)),
+  );
   let currentStreak = 0;
   let cursor = days.has(today) ? parseYmd(today) : addDays(parseYmd(today), -1);
   while (days.has(ymd(cursor))) {
@@ -174,7 +170,8 @@ export function studyStats(from: string | null, today: string): StudyStats {
   for (const day of [...days].sort()) {
     const date = parseYmd(day);
     run =
-      previous && Math.round((date.getTime() - previous.getTime()) / 86_400_000) === 1
+      previous &&
+      Math.round((date.getTime() - previous.getTime()) / 86_400_000) === 1
         ? run + 1
         : 1;
     longestStreak = Math.max(longestStreak, run);
@@ -202,9 +199,7 @@ export function studyStats(from: string | null, today: string): StudyStats {
   const studies = topicStudies(null, today);
   const weakSubjects = state.subjects
     .map((subject) => {
-      const topics = studies.filter(
-        (topic) => topic.subjectId === subject.id,
-      );
+      const topics = studies.filter((topic) => topic.subjectId === subject.id);
       const scored = topics.filter((topic) => topic.latestAssessment);
       return {
         subjectId: subject.id,

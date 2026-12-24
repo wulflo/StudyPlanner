@@ -26,7 +26,9 @@ describe("App en inglés", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Subjects" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Subjects" }),
+    ).toBeInTheDocument();
     expect(container.textContent ?? "").not.toMatch(/\b(Fase|Phase)\b/i);
   });
 

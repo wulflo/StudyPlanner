@@ -194,7 +194,10 @@ export function findById<T extends { id: string }>(
   return list.find((item) => item.id === id);
 }
 
-export function removeById<T extends { id: string }>(list: T[], id: string): void {
+export function removeById<T extends { id: string }>(
+  list: T[],
+  id: string,
+): void {
   const index = list.findIndex((item) => item.id === id);
   if (index >= 0) {
     list.splice(index, 1);
